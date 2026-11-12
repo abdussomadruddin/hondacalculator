@@ -1,4 +1,4 @@
-// Honda Malaysia, Peninsular private registration. Verified 29 October 2026.
+// Honda Malaysia, Peninsular private registration. Verified 12 November 2026.
 const vehicles = {
   "City": {
     slug: "city",
@@ -72,10 +72,9 @@ const vehicles = {
 };
 
 const promotion = {
-  startsOn: "2026-10-01",
-  endsOn: "2026-10-31",
-  launchStartsOn: "2026-10-19",
-  rewards: { "City": 7000, "City Hatchback": 4000, "Civic": 20000, "HR-V": 20000, "CR-V": 20000, "WR-V": 8000 },
+  startsOn: "2026-11-01",
+  endsOn: "2026-11-30",
+  rewards: { "City": 12000, "City Hatchback": 9000, "Civic": 29000, "HR-V": 22000, "CR-V": 25000, "WR-V": 13000 },
 };
 
 function isPromotionActive(date = new Date()) {
@@ -88,11 +87,9 @@ function isPromotionActive(date = new Date()) {
   return today >= promotion.startsOn && today <= promotion.endsOn;
 }
 
-function getDefaultRebate(model, date = new Date()) {
-  const launchDate = new Date(`${promotion.launchStartsOn}T00:00:00+08:00`);
-  return model === "City Hatchback" && date >= launchDate && isPromotionActive(date)
-    ? 4000
-    : 0;
+function getDefaultRebate() {
+  // November total values include non-cash and conditional benefits.
+  return 0;
 }
 
 function updatePromotionNote() {
@@ -101,10 +98,8 @@ function updatePromotionNote() {
   const reward = promotion.rewards[model];
   if (!isPromotionActive()) {
     note.textContent = "Rebate RM0 assumed. Confirm current offers with dealer.";
-  } else if (model === "City Hatchback" && getDefaultRebate(model) > 0) {
-    note.textContent = "RM4,000 launch cash reward. Register by 31 Oct 2026; T&Cs apply.";
   } else if (reward) {
-    note.textContent = `October rewards up to ${formatRM(reward)}; eligibility applies. Confirm cash rebate with dealer.`;
+    note.textContent = `November total value up to ${formatRM(reward)}, including service and conditional benefits. Register by 30 Nov 2026. Confirm cash rebate with dealer.`;
   } else {
     note.textContent = "No verified cash rebate assumed. Confirm with dealer.";
   }
@@ -155,6 +150,8 @@ const colorAvailability = {
   "Civic": {
     default: ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Ignite Red Metallic"],
     "1.5L V": ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl", "Ignite Red Metallic"],
+    "1.5L E": ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl", "Ignite Red Metallic"],
+    "1.5L RS": ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl", "Ignite Red Metallic"],
   },
   "HR-V": {
     default: ["Platinum White Pearl", "Stellar Diamond Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl"],
