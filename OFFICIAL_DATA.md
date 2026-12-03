@@ -1,6 +1,6 @@
 # Official Data Snapshot
 
-Pricing and promotions verified 12 November 2026 against Honda Malaysia's live public pages. All prices
+Pricing and promotion availability checked 3 December 2026 against Honda Malaysia's live public pages. All prices
 are for Peninsular Malaysia, private registration, without insurance.
 Sabah, Sarawak, Langkawi, Labuan, company and foreigner registration prices
 are not represented by these presets.
@@ -24,8 +24,6 @@ User edits to body price, colour surcharge and rebate remain supported.
 | WR-V | 1.5L E | 94,560.00 | 94,900.00 |
 | WR-V | 1.5L V | 98,560.00 | 98,900.00 |
 | WR-V | 1.5L RS | 104,560.00 | 104,900.00 |
-| Civic | 1.5L E | 133,560.00 | 133,900.00 |
-| Civic | 1.5L V | 144,560.00 | 144,900.00 |
 | Civic | 1.5L RS | 149,560.00 | 149,900.00 |
 | Civic | 2.0L e:HEV RS | 167,123.50 | 167,900.00 |
 | HR-V | 1.5L S | 115,530.00 | 115,900.00 |
@@ -49,37 +47,20 @@ User edits to body price, colour surcharge and rebate remain supported.
 - [e:N1](https://www.honda.com.my/model/en1/pricing)
 - [Prelude](https://www.honda.com.my/model/prelude/pricing)
 
-All nine pricing pages were rechecked. The retained selling/retail prices
-are unchanged from the earlier snapshot. City Hatchback S and E are no
-longer listed: the current catalogue has 24 variants across nine models.
-Its number-plate row is now RM50, consistent with the published totals.
+All nine pricing pages were rechecked. The 22 retained variants have the
+same prices as in November. Honda Malaysia now lists Civic 1.5L RS and
+2.0L e:HEV RS only. Civic 1.5L E and V were removed from the calculator.
 
 ## Rebate Defaults
 
-All models default to RM0 on load, model/variant changes and reset. Rebates
-remain editable for dealer-confirmed cash quotations. The October City
-Hatchback RM4,000 launch default has expired and is no longer applied.
-
-The [Fun Begins with Honda promotion](https://www.honda.com.my/happening/)
-applies to registrations from 1 to 30 November 2026. Advertised total values:
-City up to RM12,000; City Hatchback RM9,000; Civic RM29,000; HR-V RM22,000;
-CR-V RM25,000; WR-V RM13,000. These include service and conditional benefits,
-not an unconditional cash rebate for every variant.
-
-- Ownership/family, government-service, national-car upgrade, early-bird,
-  participating-dealer and trade-in conditions apply to different benefits.
-- Eligible HR-V (excluding hybrid RS) and CR-V (excluding 1.5L S) buyers can
-  choose RM2,000 additional cash or RM3,000 service vouchers.
-- Service vouchers and Civic V accessory packages cannot be converted to cash.
-- Terms reference CR-V 1.5L S, but the current pricing catalogue does not list
-  that variant; it is not added without a current published price.
-- The app shows model-level total value only during the November campaign,
-  bounded by Asia/Kuala_Lumpur dates. After 30 November it shows a generic
-  dealer-confirmation note. User-entered rebates remain editable.
+The [November new-car campaign](https://www.honda.com.my/happening/) ended
+on 30 November 2026. No December new-car rebate was confirmed on the
+official campaign page as of 3 December. All variants default to RM0.
+Users can enter dealer-confirmed cash rebates manually.
 
 ## Colours And Images
 
-City, City Hatchback, Civic, CR-V and WR-V colours were rechecked against
+City, City Hatchback, CR-V and WR-V colours were rechecked against
 October 2026 brochures, and HR-V against its November 2026 brochure.
 Type R, e:N1 and Prelude presets are retained from the previous snapshot.
 Colour availability sources are official brochures linked on
@@ -91,8 +72,9 @@ Colour availability sources are official brochures linked on
   Platinum White, Meteoroid Gray and Stellar Diamond (petrol only).
   Blazing Red replaces Ignite Red; its RM400 surcharge follows the current
   pricing page. The model image is updated to Honda's October navigation PNG.
-- Civic: October 2026 brochure, page 18. Crystal Black Pearl is now listed
-  for all 1.5L turbocharged variants (E, V and RS), excluding hybrid RS.
+- Civic: December 2026 brochure, page 19. Both variants offer Canyon River
+  Blue Metallic, Platinum White Pearl and Crystal Black Pearl. Blazing Red
+  Pearl is exclusive to 1.5L RS and carries a RM800 surcharge.
 - HR-V: November 2026 brochure, page 18. Phoenix Orange is no longer listed.
 - CR-V: October 2026 brochure, page 18.
 - WR-V: October 2026 brochure, page 18. Dual-tone Blazing Red is offered for

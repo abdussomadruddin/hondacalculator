@@ -1,4 +1,4 @@
-// Honda Malaysia, Peninsular private registration. Verified 12 November 2026.
+// Honda Malaysia, Peninsular private registration. Verified 3 December 2026.
 const vehicles = {
   "City": {
     slug: "city",
@@ -28,8 +28,6 @@ const vehicles = {
   "Civic": {
     slug: "civic",
     variants: {
-      "1.5L E": { bodyPrice: 133560, retailPrice: 133900 },
-      "1.5L V": { bodyPrice: 144560, retailPrice: 144900 },
       "1.5L RS": { bodyPrice: 149560, retailPrice: 149900 },
       "2.0L e:HEV RS": { bodyPrice: 167123.5, retailPrice: 167900 },
     },
@@ -71,43 +69,8 @@ const vehicles = {
   },
 };
 
-const promotion = {
-  startsOn: "2026-11-01",
-  endsOn: "2026-11-30",
-  rewards: { "City": 12000, "City Hatchback": 9000, "Civic": 29000, "HR-V": 22000, "CR-V": 25000, "WR-V": 13000 },
-};
-
-function isPromotionActive(date = new Date()) {
-  const today = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kuala_Lumpur",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(date);
-  return today >= promotion.startsOn && today <= promotion.endsOn;
-}
-
-function getDefaultRebate() {
-  // November total values include non-cash and conditional benefits.
-  return 0;
-}
-
-function updatePromotionNote() {
-  const model = modelSelect.value;
-  const note = document.querySelector("#rebate-note");
-  const reward = promotion.rewards[model];
-  if (!isPromotionActive()) {
-    note.textContent = "Rebate RM0 assumed. Confirm current offers with dealer.";
-  } else if (reward) {
-    note.textContent = `November total value up to ${formatRM(reward)}, including service and conditional benefits. Register by 30 Nov 2026. Confirm cash rebate with dealer.`;
-  } else {
-    note.textContent = "No verified cash rebate assumed. Confirm with dealer.";
-  }
-}
-
 const colors = {
   "Platinum White Pearl": { swatch: "#f0eee6" },
-  "Ignite Red Metallic": { swatch: "#b40b20" },
   "Stellar Diamond Pearl": { swatch: "#cbd5db" },
   "Meteoroid Gray Metallic": { swatch: "#53555a" },
   "Canyon River Blue Metallic": { swatch: "#334d64" },
@@ -148,10 +111,8 @@ const colorAvailability = {
     "1.5L RS": ["Platinum White Pearl", "Meteoroid Gray Metallic", "Stellar Diamond Pearl", "Blazing Red Pearl", "Blazing Red Pearl + Dual Tone"],
   },
   "Civic": {
-    default: ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Ignite Red Metallic"],
-    "1.5L V": ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl", "Ignite Red Metallic"],
-    "1.5L E": ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl", "Ignite Red Metallic"],
-    "1.5L RS": ["Canyon River Blue Metallic", "Platinum White Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl", "Ignite Red Metallic"],
+    default: ["Canyon River Blue Metallic", "Platinum White Pearl", "Crystal Black Pearl"],
+    "1.5L RS": ["Canyon River Blue Metallic", "Platinum White Pearl", "Crystal Black Pearl", "Blazing Red Pearl"],
   },
   "HR-V": {
     default: ["Platinum White Pearl", "Stellar Diamond Pearl", "Meteoroid Gray Metallic", "Crystal Black Pearl"],
@@ -174,7 +135,7 @@ const colorSurcharges = {
   },
   "Civic": {
     "Platinum White Pearl": 800,
-    "Ignite Red Metallic": 800,
+    "Blazing Red Pearl": 800,
     "Canyon River Blue Metallic": 800,
   },
   "HR-V": { "Platinum White Pearl": 800 },
@@ -284,8 +245,7 @@ function populateColors() {
 function syncVariant() {
   const model = vehicles[modelSelect.value];
   bodyPriceInput.value = model.variants[variantSelect.value].bodyPrice;
-  rebateInput.value = getDefaultRebate(modelSelect.value);
-  updatePromotionNote();
+  rebateInput.value = 0;
   document.querySelector("#pricing-source").href =
     `https://www.honda.com.my/model/${model.slug}/pricing`;
   populateColors();
@@ -554,7 +514,7 @@ function resetCalculator() {
   syncVariant();
   colorSelect.value = "Platinum White Pearl";
   syncColor();
-  rebateInput.value = getDefaultRebate(modelSelect.value);
+  rebateInput.value = 0;
   interestRateInput.value = 2.25;
   insuranceOptionSelect.value = "include";
   ncdSelect.value = 0;
